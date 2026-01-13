@@ -23,14 +23,15 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+var MongoStore = require('connect-mongo').default;
 app.use(session({
  secret: "ThreeMoneys",
  cookie:{maxAge:60*1000},
  proxy: true,
  resave: true,
- saveUninitialized: true
+ saveUninitialized: true,
+ store: MongoStore.create({mongoUrl: 'mongodb://localhost/money2025'})
 }))
-
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
