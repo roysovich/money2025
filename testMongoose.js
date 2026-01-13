@@ -1,19 +1,14 @@
-
 const mongoose = require('mongoose');
 mongoose.connect('mongodb://127.0.0.1:27017/testMongoose2025');
 
-const cashSchema = new mongoose.Schema({ 
-  name: String 
-});
 
-cashSchema.methods.show = function () {
-  console.log(`${this.name} — у нас прямо сейчас!`);
-};
+var Moneys = require('./models/money.js').Moneys
 
-const Cash = mongoose.model('Moneys', cashSchema);
 
-const euro = new Cash({ name: 'euro' });
-euro.save().then(() => {
-  console.log('Валюта сохранена!');
-  euro.show();  
-});
+
+var moneys = new Moneys({
+   title: "Euro",
+   nick: "euro",
+
+})
+moneys.save();
