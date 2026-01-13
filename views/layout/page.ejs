@@ -15,16 +15,17 @@
        </button>
        <div class="collapse navbar-collapse" id="navbarSupportedContent">
          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-           <li class="nav-item">
-             <a class="nav-link" href="/moneys/dollar">Dollar</a>
-           </li>
-           <li class="nav-item">
-             <a class="nav-link" href="/moneys/euro">Euro</a>
-           </li>
-           <li class="nav-item">
-             <a class="nav-link" href="/moneys/rub">RUB</a>
-           </li>
-         </ul>
+    <% if(typeof nav == 'object' && nav){
+        nav.forEach(function(item){
+     %>
+  <li class="nav-item">
+    <a  class="nav-link" href="/moneys/<%= item.nick %>"><%= item.title %></a>
+   </li>
+      <%
+        })}
+      %>
+</ul>
+
        </div>
      </div>
    </nav>
