@@ -22,7 +22,7 @@ async function main() {
  await client.connect();
  console.log('Connected successfully to server');
  const db = client.db(dbName);
- const collection = db.collection('money');
+ const collection = db.collection('moneys');
 
 
  // the following code examples can be pasted here...

@@ -6,10 +6,10 @@ var logger = require('morgan');
 var mongoose = require('mongoose')
 mongoose.connect('mongodb://localhost/money2025')
 
-var indexMoneys = require('./routes/moneys');
+
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
-
+var indexMoneys = require('./routes/moneys');
 var app = express();
 
 // view engine setup
